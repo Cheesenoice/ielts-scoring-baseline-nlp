@@ -1,0 +1,10 @@
+Many/ADJ people/NOUN believe/VERB that/SCONJ education/NOUN is/AUX important/ADJ ./PUNCT
+Fast/ADJ food/NOUN causes/VERB health/NOUN problems/NOUN in/ADP children/NOUN ./PUNCT
+Some/DET students/NOUN prefer/VERB online/ADJ learning/NOUN while/SCONJ others/NOUN choose/VERB traditional/ADJ classrooms/NOUN ./PUNCT
+Governments/NOUN should/AUX invest/VERB more/ADV in/ADP public/ADJ transport/NOUN to/PART reduce/VERB pollution/NOUN ./PUNCT
+Technology/NOUN has/AUX changed/VERB the/DET way/NOUN people/NOUN communicate/VERB with/ADP each/DET other/ADJ ./PUNCT
+In/ADP my/PRON opinion/NOUN ,/PUNCT working/VERB from/ADP home/NOUN improves/VERB work/NOUN life/NOUN balance/NOUN ./PUNCT
+Although/SCONJ tourism/NOUN creates/VERB jobs/NOUN ,/PUNCT it/PRON can/AUX damage/VERB the/DET environment/NOUN ./PUNCT
+The/DET main/ADJ advantage/NOUN of/ADP studying/VERB abroad/ADV is/AUX exposure/NOUN to/ADP new/ADJ cultures/NOUN ./PUNCT
+Crime/NOUN rates/NOUN have/AUX increased/VERB because/SCONJ of/ADP unemployment/NOUN and/CCONJ poverty/NOUN ./PUNCT
+In/ADP conclusion/NOUN ,/PUNCT both/DET views/NOUN have/AUX merit/NOUN but/CCONJ I/PRON support/VERB the/DET first/ADJ ./PUNCT

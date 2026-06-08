@@ -1,0 +1,135 @@
+Metadata-Version: 2.4
+Name: ielts-essay-scoring
+Version: 0.1.0
+Summary: IELTS Writing Task 2 automated essay scoring with classical NLP, transformers, and LLM/RAG.
+Requires-Python: >=3.9
+Description-Content-Type: text/markdown
+Requires-Dist: numpy>=1.24
+Requires-Dist: pandas>=2.0
+Requires-Dist: pydantic>=2.0
+Requires-Dist: pyyaml>=6.0
+Requires-Dist: scikit-learn>=1.3
+Requires-Dist: typer>=0.12
+Requires-Dist: tqdm>=4.66
+Provides-Extra: nlp
+Requires-Dist: spacy>=3.7; extra == "nlp"
+Requires-Dist: language-tool-python>=2.8; extra == "nlp"
+Provides-Extra: stats
+Requires-Dist: scipy>=1.13; extra == "stats"
+Requires-Dist: statsmodels>=0.14; extra == "stats"
+Requires-Dist: mord>=0.7; extra == "stats"
+Requires-Dist: xgboost>=2.0; extra == "stats"
+Requires-Dist: shap>=0.46; extra == "stats"
+Provides-Extra: ngram
+Requires-Dist: nltk>=3.9; extra == "ngram"
+Provides-Extra: embedding
+Requires-Dist: gensim>=4.3; extra == "embedding"
+Requires-Dist: matplotlib>=3.8; extra == "embedding"
+Provides-Extra: transformer
+Requires-Dist: torch>=2.2; extra == "transformer"
+Requires-Dist: transformers>=4.44; extra == "transformer"
+Requires-Dist: datasets>=2.20; extra == "transformer"
+Requires-Dist: evaluate>=0.4; extra == "transformer"
+Requires-Dist: accelerate>=0.33; extra == "transformer"
+Requires-Dist: matplotlib>=3.8; extra == "transformer"
+Requires-Dist: seaborn>=0.13; extra == "transformer"
+Provides-Extra: llm
+Requires-Dist: peft>=0.12; extra == "llm"
+Requires-Dist: trl>=0.9; extra == "llm"
+Requires-Dist: bitsandbytes>=0.43; platform_system != "Darwin" and extra == "llm"
+Requires-Dist: google-generativeai>=0.7; extra == "llm"
+Requires-Dist: openai>=1.40; extra == "llm"
+Provides-Extra: rag
+Requires-Dist: sentence-transformers>=3.0; extra == "rag"
+Requires-Dist: chromadb>=0.5; extra == "rag"
+Requires-Dist: faiss-cpu>=1.8; extra == "rag"
+Provides-Extra: api
+Requires-Dist: fastapi>=0.112; extra == "api"
+Requires-Dist: uvicorn[standard]>=0.30; extra == "api"
+Requires-Dist: gradio>=4.40; extra == "api"
+Provides-Extra: tracking
+Requires-Dist: wandb>=0.17; extra == "tracking"
+Provides-Extra: dev
+Requires-Dist: pytest>=8.0; extra == "dev"
+Requires-Dist: ruff>=0.5; extra == "dev"
+
+# IELTS Essay Scoring
+
+Dự án xây dựng hệ thống chấm điểm IELTS Writing Task 2 theo hướng học sâu NLP:
+
+1. NLP cổ điển: tokenization, POS, dependency, lexical, grammar, cohesion.
+2. Baseline ML: TF-IDF + feature engineering + regression/classification.
+3. Transformer: RoBERTa/DeBERTa multi-task scoring.
+4. LLM: SFT/LoRA + RAG + DPO theo hướng paper `LLM_AES-EnL2`.
+
+## Mục tiêu đầu ra
+
+Input:
+
+```json
+{
+  "prompt": "Some people think schools should teach children how to cook...",
+  "essay": "In modern society, many student think..."
+}
+```
+
+Output:
+
+```json
+{
+  "TR_Band": 6.0,
+  "CC_Band": 5.5,
+  "LR_Band": 5.5,
+  "GRA_Band": 5.0,
+  "Overall_Band": 5.5,
+  "General_Feedback": "..."
+}
+```
+
+## Cấu trúc thư mục
+
+```text
+configs/                 cấu hình thí nghiệm
+data/raw/                dữ liệu gốc, không commit
+data/processed/          dữ liệu đã chuẩn hóa schema
+data/annotations/        nhãn TR/CC/LR/GRA từ teacher LLM hoặc human review
+data/rag/                dữ liệu build vector database
+notebooks/               notebook EDA và thí nghiệm
+reports/                 báo cáo thuật toán, kết quả, error analysis
+scripts/                 CLI scripts chạy từng bước pipeline
+src/ielts_essay_scoring/ source package chính
+tests/                   unit tests
+```
+
+## Setup local
+
+```bash
+cd ielts_essay_scoring
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -e ".[dev]"
+```
+
+Nếu dùng LLM/RAG:
+
+```bash
+pip install -e ".[llm,rag,api]"
+```
+
+## Pipeline dự kiến
+
+```text
+raw csv
+  -> light cleaning
+  -> label normalization
+  -> NLP annotation
+  -> feature extraction
+  -> baseline ML
+  -> Transformer multi-task
+  -> teacher LLM labels
+  -> LLM SFT/LoRA
+  -> RAG calibration
+  -> evaluation
+  -> API demo
+```
+

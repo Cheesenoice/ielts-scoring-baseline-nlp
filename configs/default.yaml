@@ -1,0 +1,127 @@
+project:
+  name: ielts_essay_scoring
+  random_seed: 42
+
+data:
+  raw_dir: data/raw
+  processed_dir: data/processed
+  annotations_dir: data/annotations
+  rag_dir: data/rag
+  text_columns:
+    prompt: prompt
+    essay: essay
+  label_columns:
+    overall: band
+    task_response: TR_Band
+    coherence_cohesion: CC_Band
+    lexical_resource: LR_Band
+    grammar: GRA_Band
+  split:
+    train_ratio: 0.8
+    val_ratio: 0.1
+    test_ratio: 0.1
+    group_by: prompt
+    min_words: 20
+
+labels:
+  min_band: 0.0
+  max_band: 9.0
+  step: 0.5
+  less_than_4_value: 3.5
+
+features:
+  use_tfidf: true
+  use_linguistic_features: true
+  tfidf_max_features: 20000
+  ngram_lm:
+    order: 3
+    smoothing: kneser_ney
+    reference_corpus_path: data/raw/reference_corpus.txt
+
+embeddings:
+  word2vec_path: data/processed/word2vec_ielts.kv
+  glove_path: data/processed/glove_6b_300d.kv
+  vector_size: 300
+  window: 5
+  negative: 10
+  min_count: 3
+
+models:
+  baseline:
+    type: ridge
+  ordinal:
+    type: mord_logistic_at
+    tfidf_max_features: 5000
+  xgboost:
+    max_depth: 6
+    learning_rate: 0.05
+    n_estimators: 500
+    reg_lambda: 1.0
+    early_stopping_rounds: 20
+  bilstm:
+    embedding_dim: 300
+    hidden_size: 256
+    num_layers: 2
+    dropout: 0.3
+    attention_type: bahdanau
+    max_length: 512
+    max_vocab: 30000
+    batch_size: 128  # H100 ~80GB
+    learning_rate: 0.001
+    epochs: 20
+    patience: 5
+    grad_clip: 1.0
+    freeze_embeddings_epochs: 2
+    kv_path: data/processed/word2vec_ielts.kv
+  transformer:
+    backbone: roberta-base
+    max_length: 512
+    batch_size: 32  # H100 ~80GB, roberta-base max_len=512 fp16
+    learning_rate: 2.0e-5
+    num_epochs: 3
+    patience: 2
+    dropout: 0.1
+    head_type: nominal
+    loss_type: ce
+    fp16: true
+    smoke_backbone: prajjwal1/bert-tiny
+  llm:
+    backbone: mistralai/Mistral-7B-Instruct-v0.3
+    max_seq_length: 2048
+    lora_rank: 16
+    lora_alpha: 32
+    lora_dropout: 0.05
+    batch_size: 2
+    gradient_accumulation: 4
+    epochs: 3
+    learning_rate: 2.0e-4
+    optimizer: adamw_8bit
+    load_in_4bit: true
+
+rag:
+  embedding_model: sentence-transformers/all-mpnet-base-v2
+  top_k: 2
+  query_type: prompt
+  persist_directory: data/rag/chroma_db
+  backend: chroma
+
+evaluation:
+  metrics:
+    - mae
+    - rmse
+    - accuracy_exact
+    - accuracy_within_half
+    - accuracy_within_one
+    - weighted_f1
+    - quadratic_weighted_kappa
+  bootstrap:
+    n_resamples: 1000
+    confidence_level: 0.95
+  permutation:
+    n_permutations: 10000
+  calibration:
+    n_bins: 10
+
+tracking:
+  wandb_project: ielts-essay-scoring
+  wandb_entity: ""

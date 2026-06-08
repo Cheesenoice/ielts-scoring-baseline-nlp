@@ -1,0 +1,37 @@
+[
+  {
+    "id": "s1",
+    "text": "Education is important.",
+    "forms": ["Education", "is", "important"],
+    "heads": [2, 0, 2],
+    "labels": ["nsubj", "ROOT", "acomp"]
+  },
+  {
+    "id": "s2",
+    "text": "Students prefer online learning.",
+    "forms": ["Students", "prefer", "online", "learning"],
+    "heads": [2, 0, 4, 2],
+    "labels": ["nsubj", "ROOT", "amod", "dobj"]
+  },
+  {
+    "id": "s3",
+    "text": "Governments should invest.",
+    "forms": ["Governments", "should", "invest"],
+    "heads": [3, 3, 0],
+    "labels": ["nsubj", "aux", "ROOT"]
+  },
+  {
+    "id": "s4",
+    "text": "Technology has changed communication.",
+    "forms": ["Technology", "has", "changed", "communication"],
+    "heads": [3, 3, 0, 3],
+    "labels": ["nsubj", "aux", "ROOT", "dobj"]
+  },
+  {
+    "id": "s5",
+    "text": "I support the view.",
+    "forms": ["I", "support", "the", "view"],
+    "heads": [2, 0, 4, 2],
+    "labels": ["nsubj", "ROOT", "det", "dobj"]
+  }
+]
